@@ -18,7 +18,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:integration": "vitest run --config vitest.integration.config.ts",
-    "test:all": "npm run test && npm run test:integration"
+    "test:all": "npm run test && npm run test:integration",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",
@@ -26,7 +27,7 @@
     "bcryptjs": "^3.0.3",
     "jose": "^6.3.1",
     "lucide-react": "^1.89.0",
-    "next": "15.5.4",
+    "next": "^15.5.29",
     "prisma": "^6.19.3",
     "react": "19.1.0",
     "react-dom": "19.1.0",
@@ -44,7 +45,7 @@
     "dotenv-cli": "^11.1.0",
     "embedded-postgres": "^19.0.0-beta.20",
     "eslint": "^9",
-    "eslint-config-next": "15.5.4",
+    "eslint-config-next": "^15.5.29",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^5.1.2"
