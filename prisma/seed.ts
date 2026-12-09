@@ -1,7 +1,9 @@
 import { PrismaClient, Role } from "@prisma/client";
 import { hash } from "bcryptjs";
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({
+  datasourceUrl: process.env.DATABASE_URL_POOLED ?? process.env.DATABASE_URL,
+});
 
 async function main() {
   const accounts = [
