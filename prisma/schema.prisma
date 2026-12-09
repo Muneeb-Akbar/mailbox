@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  CUSTOMER
+}
+
+enum Provider {
+  GOOGLE
+  MICROSOFT
+}
+
+enum OrderStatus {
+  PENDING
+  PROVISIONING
+  ACTIVE
+  FAILED
+}
+
+enum MailboxStatus {
+  PENDING
+  ACTIVE
+  FAILED
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  email        String     @unique
+  passwordHash String
+  name         String
+  role         Role       @default(CUSTOMER)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  orders       Order[]
+  auditLogs    AuditLog[]
+
+  @@index([role])
+}
+
+model Order {
+  id             String      @id @default(uuid()) @db.Uuid
+  customerId     String      @db.Uuid
+  customer       User        @relation(fields: [customerId], references: [id])
+  domain         String
+  provider       Provider
+  mailboxCount   Int
+  status         OrderStatus @default(PENDING)
+  idempotencyKey String
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  mailboxes      Mailbox[]
+  auditLogs      AuditLog[]
+
+  @@unique([customerId, idempotencyKey])
+  @@index([status, createdAt])
+  @@index([customerId, createdAt])
+  @@index([createdAt])
+}
+
+model Mailbox {
+  id           String        @id @default(uuid()) @db.Uuid
+  orderId      String        @db.Uuid
+  order        Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  email        String
+  provider     Provider
+  status       MailboxStatus @default(PENDING)
+  errorMessage String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@unique([orderId, email])
+  @@index([orderId])
+  @@index([status])
+}
+
+model AuditLog {
+  id             String       @id @default(uuid()) @db.Uuid
+  orderId        String       @db.Uuid
+  order          Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  previousStatus OrderStatus?
+  newStatus      OrderStatus
+  actorId        String?      @db.Uuid
+  actor          User?        @relation(fields: [actorId], references: [id])
+  createdAt      DateTime     @default(now())
+
+  @@index([orderId, createdAt])
+  @@index([createdAt])
+  @@index([actorId])
+}
