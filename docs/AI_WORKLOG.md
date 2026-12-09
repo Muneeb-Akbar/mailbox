@@ -83,7 +83,9 @@ Real issues encountered and fixed during that session:
    `lucide-react` → caught by `tsc`, fixed before Phase 6 commit.
 4. Long-running dev server accumulated stale `.next` chunks (404s on JS
    bundles, login form fell back to native GET submit) → cleared `.next`
-   and restarted `next dev`.
+   and restarted `next dev`. Recurred later when `npm run build` overwrote
+   `.next` while the dev server was running → same fix; run production
+   builds with the dev server stopped.
 5. Vitest 5 removed `poolOptions` from config → replaced with
    `maxWorkers: 1` + `fileParallelism: false`.
 6. Claim-safety integration test initially assumed only one leftover
