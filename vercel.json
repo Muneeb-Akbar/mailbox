@@ -1,4 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "prisma migrate deploy && prisma db seed && next build"
+  "buildCommand": "prisma migrate deploy && prisma db execute --file prisma/seed.sql --schema prisma/schema.prisma && next build"
 }
