@@ -1,0 +1,55 @@
+{
+  "name": "mailbox-order-manager",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "db:start": "node scripts/db-start.mjs",
+    "db:generate": "prisma generate",
+    "db:migrate": "dotenv -e .env -- prisma migrate deploy",
+    "db:seed": "dotenv -e .env -- tsx prisma/seed.ts",
+    "db:setup": "npm run db:migrate && npm run db:seed",
+    "worker:dev": "dotenv -e .env -- tsx watch src/worker/index.ts",
+    "worker:start": "dotenv -e .env -- tsx src/worker/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:all": "npm run test && npm run test:integration"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.12",
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.89.0",
+    "next": "15.5.4",
+    "prisma": "^6.19.3",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-hook-form": "^7.93.0",
+    "sonner": "^2.0.8",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv-cli": "^11.1.0",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.4",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}
