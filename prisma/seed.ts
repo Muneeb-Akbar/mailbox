@@ -1,9 +1,15 @@
 import { PrismaClient, Role } from "@prisma/client";
+import { PrismaPostgresAdapter } from "@prisma/adapter-ppg";
 import { hash } from "bcryptjs";
 
-const prisma = new PrismaClient({
-  datasourceUrl: process.env.DATABASE_URL_POOLED ?? process.env.DATABASE_URL,
-});
+const url = process.env.DATABASE_URL ?? "";
+const prisma = url.includes("db.prisma.io")
+  ? new PrismaClient({
+      adapter: new PrismaPostgresAdapter({ connectionString: url }),
+    })
+  : new PrismaClient({
+      datasourceUrl: process.env.DATABASE_URL_POOLED ?? process.env.DATABASE_URL,
+    });
 
 async function main() {
   const accounts = [
